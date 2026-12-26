@@ -1,0 +1,1 @@
+-- Server entry point for UI-related server registration.

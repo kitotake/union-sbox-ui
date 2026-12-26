@@ -1,0 +1,10 @@
+{
+  "id": "union_ui",
+  "title": "Union UI",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "gamemodes": ["unionrp"],
+  "dependencies": {
+    "union_framework": "^0.1.0"
+  }
+}
