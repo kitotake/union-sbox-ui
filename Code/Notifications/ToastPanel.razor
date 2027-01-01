@@ -1,0 +1,55 @@
+@using System;
+@using Sandbox;
+@using Sandbox.UI;
+@namespace Union
+@inherits PanelComponent
+
+<root class="union-toasts @PositionClass">
+	@foreach ( var toast in ToastManager.Visible )
+	{
+		<div @key="toast" class="toast @toast.Type.ToString().ToLower()">
+			@if ( !string.IsNullOrEmpty( toast.IconName ) )
+			{
+				<i class="icon">@toast.IconName</i>
+			}
+			<div class="body">
+				<div class="head">
+					<label class="title">@toast.Title</label>
+					@if ( !string.IsNullOrEmpty( toast.Badge ) )
+					{
+						<label class="badge">@toast.Badge</label>
+					}
+				</div>
+				<label class="desc">@toast.Description</label>
+				@if ( toast.Progress is float progress )
+				{
+					<div class="bar">
+						<div class="fill" style="width: @(Percent( progress ))%;"></div>
+					</div>
+				}
+			</div>
+		</div>
+	}
+</root>
+
+@code
+{
+	string PositionClass => UIConfig.ToastPosition.ToString().ToLower();
+
+	// Integer: a French locale would otherwise write "62,5%", which is invalid CSS
+	static int Percent( float value ) => (int)MathF.Round( value.Clamp( 0f, 1f ) * 100f );
+
+	protected override void OnUpdate() => ToastManager.Update();
+
+	protected override int BuildHash()
+	{
+		var hash = new HashCode();
+		hash.Add( UIConfig.ToastPosition );
+		foreach ( var toast in ToastManager.Visible )
+		{
+			hash.Add( toast );
+			hash.Add( toast.Progress );
+		}
+		return hash.ToHashCode();
+	}
+}

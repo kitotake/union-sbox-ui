@@ -1,0 +1,107 @@
+.union-toasts {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	padding: 40px;
+	flex-direction: column;
+	pointer-events: none;
+	font-family: Roboto;
+
+	&.topleft, &.bottomleft { align-items: flex-start; }
+	&.topcenter, &.bottomcenter { align-items: center; }
+	&.topright, &.bottomright { align-items: flex-end; }
+	&.topleft, &.topcenter, &.topright { justify-content: flex-start; }
+	&.bottomleft, &.bottomcenter, &.bottomright { justify-content: flex-end; }
+
+	.toast {
+		width: 460px;
+		flex-shrink: 0;
+		align-items: center;
+		margin-bottom: 14px;
+		padding: 18px 20px 18px 24px;
+		background-color: rgba(38, 52, 63, 0.95);
+		border: 1px solid rgba(160, 185, 200, 0.3);
+		border-radius: 10px;
+		box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.35);
+		transition: all 0.3s ease-out;
+
+		&:intro, &:outro {
+			opacity: 0;
+			transform: translateX(60px);
+		}
+
+		.icon {
+			font-size: 40px;
+			width: 40px;
+			flex-shrink: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			margin-right: 18px;
+			color: #5bbde0;
+		}
+
+		.body { flex-direction: column; flex-grow: 1; }
+		.head { justify-content: space-between; align-items: center; }
+
+		.title {
+			font-size: 20px;
+			font-weight: 700;
+			color: #f2f6f8;
+			text-transform: uppercase;
+		}
+
+		.desc { font-size: 17px; color: #b8c6cf; }
+
+		.badge {
+			font-size: 15px;
+			font-weight: 700;
+			padding: 3px 11px;
+			border-radius: 14px;
+			border: 1px solid rgba(72, 224, 150, 0.6);
+			color: #48e096;
+			margin-left: 10px;
+		}
+
+		.bar {
+			height: 6px;
+			margin-top: 10px;
+			border-radius: 3px;
+			background-color: rgba(255, 255, 255, 0.12);
+
+			.fill {
+				height: 100%;
+				border-radius: 3px;
+				background-color: #6cc4dc;
+				transition: width 0.3s ease-out;
+			}
+		}
+
+		&.success {
+			background-color: rgba(34, 70, 66, 0.95);
+			border-color: rgba(72, 224, 150, 0.5);
+			border-left: 7px solid #48e096;
+			box-shadow: 0px 0px 18px rgba(72, 224, 150, 0.35);
+			.icon { color: #48e096; }
+		}
+
+		&.warning {
+			background-color: rgba(76, 58, 44, 0.95);
+			border-color: #e8862f;
+			border-left: 7px solid #ff9433;
+			box-shadow: 0px 0px 18px rgba(255, 148, 51, 0.4);
+			.icon { color: #ff9433; }
+		}
+
+		&.error {
+			background-color: rgba(74, 42, 48, 0.95);
+			border-color: #d94b55;
+			border-left: 7px solid #ff525e;
+			box-shadow: 0px 0px 18px rgba(255, 82, 94, 0.4);
+			.icon { color: #ff525e; }
+		}
+	}
+
+	&.topleft .toast, &.bottomleft .toast {
+		&:intro, &:outro { transform: translateX(-60px); }
+	}
+}

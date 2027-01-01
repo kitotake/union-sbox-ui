@@ -1,0 +1,43 @@
+@using System;
+@using Sandbox;
+@using Sandbox.UI;
+@namespace Union
+@inherits PanelComponent
+
+<root class="union-speedo">
+	<SpeedometerGauge @ref="Gauge" />
+</root>
+
+@code
+{
+	SpeedometerGauge Gauge { get; set; }
+	bool shown;
+
+	protected override void OnUpdate()
+	{
+		if ( !Gauge.IsValid() ) return;
+
+		var data = HUDManager.Data;
+		Gauge.SetClass( "visible", data.HasValue );
+
+		// While hidden, keep the last values so the fade-out does not jump to zero
+		if ( data is not HUDData target )
+		{
+			shown = false;
+			return;
+		}
+
+		// Frame-rate independent smoothing
+		var t = 1f - MathF.Exp( -UIConfig.HudSmoothing * RealTime.Delta );
+		if ( !shown ) t = 1f;
+		shown = true;
+
+		var max = MathF.Max( target.MaxRpm, 1000f );
+		Gauge.MaxRpm = max;
+		Gauge.Rpm = Gauge.Rpm.LerpTo( target.Rpm.Clamp( 0f, max ), t );
+		Gauge.Speed = Gauge.Speed.LerpTo( MathF.Abs( target.SpeedKmh ), t );
+		Gauge.HasFuel = target.Fuel.HasValue;
+		if ( target.Fuel is float fuel )
+			Gauge.Fuel = Gauge.Fuel.LerpTo( fuel.Clamp( 0f, 1f ), t );
+	}
+}
